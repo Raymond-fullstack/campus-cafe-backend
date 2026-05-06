@@ -1,0 +1,29 @@
+# Render deployment configuration for the backend service.
+# This file tells Render how to build and run the backend from the monorepo.
+services:
+  - type: web
+    name: cafeteria-backend
+    env: python
+    region: oregon
+    plan: free
+    branch: main
+    root: backend
+    runtime: python-3.11
+    buildCommand: pip install -r requirements.txt
+    # Render assigns a port automatically at runtime and exposes it via $PORT.
+    # Do not hard-code 10000 here in production, because Render may use a different port.
+    startCommand: uvicorn app.main:app --host 0.0.0.0 --port $PORT
+    envVars:
+      - key: CORS_ORIGINS
+        value: "https://your-frontend-domain.com" # Replace this with your deployed frontend URL
+      - key: JWT_ALGORITHM
+        value: "HS256"
+      - key: ACCESS_TOKEN_EXPIRE_MINUTES
+        value: "1440"
+      - key: DEFAULT_STAFF_PASSWORD
+        value: "ChangeMe123!"
+
+# Note: For production, set DATABASE_URL and JWT_SECRET in Render's dashboard or with Render secrets.
+# Do not commit secrets into version control.
+# Example DATABASE_URL format for MySQL:
+# mysql+pymysql://username:password@hostname:3306/database_name
