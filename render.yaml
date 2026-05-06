@@ -21,7 +21,7 @@ services:
       - key: ACCESS_TOKEN_EXPIRE_MINUTES
         value: "1440"
       - key: DEFAULT_STAFF_PASSWORD
-        value: "ChangeMe123!"
+        value: "cafe123"
 
 # Note: For production, set DATABASE_URL and JWT_SECRET in Render's dashboard or with Render secrets.
 # Do not commit secrets into version control.

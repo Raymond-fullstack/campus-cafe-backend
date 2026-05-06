@@ -110,7 +110,7 @@ env/
 .env
 .env.local
 .env.production
-
+.env.example
 # Spyder project settings
 .spyderproject
 .spyproject
