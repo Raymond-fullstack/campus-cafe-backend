@@ -9,6 +9,8 @@ class Settings(BaseSettings):
     DEFAULT_STAFF_PASSWORD: str = "cafe123"
     CORS_ORIGINS: str = "http://localhost:5173"
 
+    # Use .env for local development. In Render, actual environment variables
+    # are injected via the dashboard or render.yaml envVars/secrets.
     model_config = SettingsConfigDict(env_file=".env", extra="ignore")
 
     @property
